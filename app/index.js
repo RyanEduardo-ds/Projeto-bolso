@@ -7,11 +7,13 @@ import {
     View,
     TouchableOpacity,
     Platform,
-    KeyboardAvoidingView
+    KeyboardAvoidingView,
+    Alert
 } from 'react-native';
 
 import AppInput from '../src/components/AppInput';
 import AppButton from '../src/components/AppButton';
+import { signIn } from '../src/Services/authService';
 
 export default function Login() {
 
@@ -20,6 +22,41 @@ export default function Login() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
+
+    async function handleLogin() {
+    if (!email.trim() || !password.trim()) {
+        Alert.alert('Atenção', 'Informe seu e-mail e senha');
+        return;
+    }
+
+    try {
+        setLoading(true);
+
+        console.log('1 - Tentando fazer login...');
+
+        const { data, error } = await signIn(
+            email.trim(),
+            password.trim()
+        );
+
+        console.log('2 - Resposta do Supabase:', data, error);
+
+        if (error) {
+            console.log('3 - Erro no login:', error.message);
+            Alert.alert('Erro', error.message);
+            return;
+        }
+
+        console.log('4 - Login realizado!');
+
+        router.replace('/home');
+
+        console.log('5 - Navegação para Home executada');
+
+    } finally {
+        setLoading(false);
+    }
+}
 
     return (
         <KeyboardAvoidingView
@@ -53,7 +90,7 @@ export default function Login() {
                     onChangeText={setPassword}
                 />
 
-                <AppButton title="Entrar" />
+                <AppButton title="Entrar" loading={loading} onPress={handleLogin}/>
 
                 <TouchableOpacity
                     onPress={() => router.push('/register')}

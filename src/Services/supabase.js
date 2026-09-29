@@ -1,19 +1,12 @@
 import 'react-native-url-polyfill/auto';
 
 import { createClient } from '@supabase/supabase-js';
-
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
 import { Platform } from 'react-native';
 
-
-// Adaptador de armazenamento compatível com Web e Mobile
 const CustomStorage = {
-
     getItem: (key) => {
-
         if (Platform.OS === 'web') {
-
             if (typeof window === 'undefined') {
                 return Promise.resolve(null);
             }
@@ -24,11 +17,8 @@ const CustomStorage = {
         return AsyncStorage.getItem(key);
     },
 
-
     setItem: (key, value) => {
-
         if (Platform.OS === 'web') {
-
             if (typeof window !== 'undefined') {
                 localStorage.setItem(key, value);
             }
@@ -39,11 +29,8 @@ const CustomStorage = {
         return AsyncStorage.setItem(key, value);
     },
 
-
     removeItem: (key) => {
-
         if (Platform.OS === 'web') {
-
             if (typeof window !== 'undefined') {
                 localStorage.removeItem(key);
             }
@@ -53,27 +40,16 @@ const CustomStorage = {
 
         return AsyncStorage.removeItem(key);
     },
-
 };
 
-
-const url = 'https://meanwiwpzthftqonwjke.supabase.co';
-
-const key = 'sb_publishable_S1d2YO7t0L0LUBB4_KNkYg_IROm-nrs';
-
+const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
+const key = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
 export const supabase = createClient(url, key, {
-
     auth: {
-
         storage: CustomStorage,
-
         autoRefreshToken: true,
-
         persistSession: true,
-
         detectSessionInUrl: Platform.OS === 'web',
-
     },
-
 });
