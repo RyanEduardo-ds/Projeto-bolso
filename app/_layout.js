@@ -12,6 +12,11 @@ export default function RootLayout() {
                 name="register"
                 options={{ title: 'Criar Conta' }}
             />
+
+            <Stack.screen 
+                name="home" 
+                options={{headerShown:false}}/>
+                
         </Stack>
     );
 }
