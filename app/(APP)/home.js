@@ -1,13 +1,14 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
+    Alert,
     StyleSheet,
     Text,
-    View,
-    Alert
+    View
 } from 'react-native';
-import { useRouter } from 'expo-router';
 
 import AppButton from '../../src/components/AppButton';
+import BalanceCard from '../../src/components/BalanceCard';
 import { signOut } from '../../src/Services/authService'; // Ajuste o caminho se necessário
 
 export default function Home() {
@@ -48,6 +49,7 @@ export default function Home() {
                     onPress={handleLogout}
                 />
             </View>
+            <BalanceCard balance={50000}></BalanceCard>
         </View>
     );
 }
