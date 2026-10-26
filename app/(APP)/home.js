@@ -7,6 +7,7 @@ import {
     View
 } from 'react-native';
 
+import { TouchableOpacity } from 'react-native';
 import AppButton from '../../src/components/AppButton';
 import BalanceCard from '../../src/components/BalanceCard';
 import { signOut } from '../../src/Services/authService'; // Ajuste o caminho se necessário
@@ -34,60 +35,29 @@ export default function Home() {
 
     return (
         <View style={styles.container}>
-            <View style={styles.card}>
-                <Text style={styles.title}>
-                    Aqui é a Home
-                </Text>
+            <View style={styles.header}>
+                <Text style={styles.title}>Meu Bolso</Text>
+<Text style={styles.sub}>Resumo financeiro</Text>
+</View>
+           <TouchableOpacity>
+            <Text>
+                Perfil
+            </Text>
+           </TouchableOpacity>
 
-                <Text style={styles.subtitle}>
-                    Seja bem-vindo ao painel principal!
-                </Text>
-
-                <AppButton
-                    title="Sair"
-                    loading={loading}
-                    onPress={handleLogout}
-                />
-            </View>
-            <BalanceCard balance={50000}></BalanceCard>
+<BalanceCard balance={50000}/>
+<AppButton />
+           
         </View>
     );
 }
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        justifyContent: 'center',
-        padding: 24,
-        backgroundColor: '#eef7f4'
-    },
-    card: {
-        width: '100%',
-        maxWidth: 420,
-        alignSelf: 'center',
-        backgroundColor: '#ffffff',
-        padding: 30,
-        borderRadius: 24,
-        elevation: 6,
-        shadowColor: '#000',
-        shadowOffset: {
-            width: 0,
-            height: 4
-        },
-        shadowOpacity: 0.12,
-        shadowRadius: 10
-    },
-    title: {
-        fontSize: 32,
-        fontWeight: '900',
-        color: '#008f72',
-        textAlign: 'center',
-        marginBottom: 8
-    },
-    subtitle: {
-        color: '#7f8c8d',
-        textAlign: 'center',
-        fontSize: 15,
-        marginBottom: 30
-    }
+  
+   container:{flex:1, backgroudColor:'#f8f9fa', padding:24, paddingTop:60},
+   header:{ flexDirection: 'row', justifyContent:'space-between', alignItems:'center', paddingVertical:16},
+   title:{fontSize:26, fontWeight:'900', color:'#2f3640'},
+   sub:{color:'#7f8c8d'},
+   row:{flexDirection:'row', marginHorizontal:-4}
+   
 });
