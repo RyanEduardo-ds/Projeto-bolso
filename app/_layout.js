@@ -1,22 +1,26 @@
+
 import { Stack } from 'expo-router';
+import { AuthProvider } from '../src/context/AuthContext';
 
 export default function RootLayout() {
     return (
-        <Stack>
-            <Stack.Screen
-                name="index"
-                options={{ headerShown: false }}
-            />
+        <AuthProvider>
+            <Stack>
+                <Stack.Screen
+                    name="index"
+                    options={{ headerShown: false }}
+                />
 
-            <Stack.Screen
-                name="register"
-                options={{ title: 'Criar Conta' }}
-            />
+                <Stack.Screen
+                    name="register"
+                    options={{ title: 'Criar Conta' }}
+                />
 
-            <Stack.screen 
-                name="home" 
-                options={{headerShown:false}}/>
-                
-        </Stack>
+                <Stack.Screen
+                    name="home"
+                    options={{ headerShown: false }}
+                />
+            </Stack>
+        </AuthProvider>
     );
 }

@@ -7,7 +7,7 @@ export const COLORS = {
  text: '#2f3640',
  muted: '#7f8c8d',
  border: '#dcdde1',
- sucess: '#2ed573',
+ success: '#2ed573',
  danger: '#ff4757',
 };
 

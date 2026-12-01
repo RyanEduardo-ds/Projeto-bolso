@@ -13,7 +13,7 @@ import {
 
 import AppInput from '../src/components/AppInput';
 import AppButton from '../src/components/AppButton';
-import { signIn } from '../src/Services/authService';
+import { signIn } from '../src/services/authService';
 
 export default function Login() {
 

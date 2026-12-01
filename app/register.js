@@ -12,7 +12,7 @@ import {
 import { useRouter } from 'expo-router';
 import AppButton from '../src/components/AppButton';
 import AppInput from '../src/components/AppInput';
-import { signUp } from '../src/Services/authService';
+import { signUp } from '../src/services/authService';
 
 export default function Register() {
 
@@ -23,7 +23,9 @@ export default function Register() {
     const [confirmPassword, setConfirmPassword] = useState('');
     const [loading, setLoading] = useState(false);
 
-   async function handleRegister() {
+ 
+async function handleRegister() {
+
     if (!email.trim() || !password.trim() || !confirmPassword.trim()) {
         Alert.alert('Atenção', 'Preencha todos os campos');
         return;
@@ -45,20 +47,22 @@ export default function Register() {
         console.log('1 - Tentando criar usuário...');
 
         const { data, error } = await signUp(
-            email.trim(),
+            email.trim().toLowerCase(),
             password
         );
 
         console.log('2 - Resposta do cadastro:', data, error);
 
         if (error) {
-            console.log('3 - Erro no cadastro:', error.message);
+            console.log('3 - Erro no cadastro:', error);
 
-            Alert.alert(
-                'Erro no cadastro',
-                error.message
-            );
+            Alert.alert('Erro no cadastro', error.message);
+            return;
+        }
 
+        if (!data.user) {
+            console.log('Usuário não foi retornado pelo Supabase.');
+            Alert.alert('Erro', 'Não foi possível criar sua conta.');
             return;
         }
 
@@ -66,15 +70,24 @@ export default function Register() {
 
         Alert.alert(
             'Sucesso!',
-            'Conta criada com sucesso. Faça o login para continuar.'
+            'Conta criada. Verifique seu e-mail, caso seja solicitada confirmação, e depois faça login.'
         );
 
         router.replace('/');
+
+    } catch (error) {
+        console.log('ERRO INESPERADO NO CADASTRO:', error);
+
+        Alert.alert(
+            'Erro inesperado',
+            error.message || 'Não foi possível realizar o cadastro.'
+        );
 
     } finally {
         setLoading(false);
     }
 }
+
 
     return (
         <KeyboardAvoidingView
